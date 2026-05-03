@@ -37,3 +37,13 @@
 - Related commits:
   - `7ea7e91` test: RED - add failing employee create request spec
   - `8595246` feat: GREEN - add employee create API endpoint
+
+## Employees show API TDD
+
+- Prompt given: "continue" after completing POST endpoint.
+- Accepted/modified:
+  - Added RED request spec in `spec/requests/employees_spec.rb` for `GET /api/v1/employees/:id`.
+  - Added GREEN route and controller `show` action to return requested employee JSON.
+- Related commits:
+  - `54d5cf9` test: RED - add failing employee show request spec
+  - `71a947e` feat: GREEN - add employee show API endpoint
