@@ -9,7 +9,8 @@ RSpec.describe 'Insights API', type: :request do
         country: 'India',
         salary: 50_000,
         email: 'one.india@example.com',
-        department: 'Engineering'
+        department: 'Engineering',
+        currency: 'INR'
       )
       Employee.create!(
         full_name: 'Two India',
@@ -17,7 +18,8 @@ RSpec.describe 'Insights API', type: :request do
         country: 'India',
         salary: 200_000,
         email: 'two.india@example.com',
-        department: 'Engineering'
+        department: 'Engineering',
+        currency: 'INR'
       )
       Employee.create!(
         full_name: 'One USA',
@@ -25,7 +27,8 @@ RSpec.describe 'Insights API', type: :request do
         country: 'USA',
         salary: 100_000,
         email: 'one.usa@example.com',
-        department: 'Operations'
+        department: 'Operations',
+        currency: 'USD'
       )
 
       get '/api/v1/insights'
@@ -90,7 +93,8 @@ RSpec.describe 'Insights API', type: :request do
             country: 'India',
             salary: salary,
             email: "p#{i}@example.com",
-            department: 'Engineering'
+            department: 'Engineering',
+            currency: 'INR'
           )
           i += 1
         end

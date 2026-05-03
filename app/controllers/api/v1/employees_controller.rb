@@ -59,7 +59,7 @@ module Api
       end
 
       def employee_params
-        params.require(:employee).permit(:full_name, :job_title, :country, :salary, :email, :department)
+        params.require(:employee).permit(:full_name, :job_title, :country, :salary, :email, :department, :currency)
       end
     end
   end

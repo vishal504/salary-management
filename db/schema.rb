@@ -10,10 +10,11 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_03_210000) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_03_220000) do
   create_table "employees", force: :cascade do |t|
     t.string "country"
     t.datetime "created_at", null: false
+    t.string "currency", limit: 3
     t.string "department"
     t.string "email"
     t.string "full_name"

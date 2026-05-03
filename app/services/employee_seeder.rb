@@ -7,6 +7,15 @@ class EmployeeSeeder
   COUNTRIES = %w[India USA Germany UK Canada Australia].freeze
   DEPARTMENTS = %w[Engineering Sales Marketing Finance HR Operations].freeze
 
+  COUNTRY_CURRENCY = {
+    'India' => 'INR',
+    'USA' => 'USD',
+    'Germany' => 'EUR',
+    'UK' => 'GBP',
+    'Canada' => 'CAD',
+    'Australia' => 'AUD'
+  }.freeze
+
   def self.seed!(count: 10_000)
     new(count: count).call
   end
@@ -30,14 +39,16 @@ class EmployeeSeeder
         first = first_names.sample
         last = last_names.sample
         unique_id = email_offset + i + 1
+        country = COUNTRIES.sample
 
         {
           full_name: "#{first} #{last}",
           job_title: JOB_TITLES.sample,
-          country: COUNTRIES.sample,
+          country: country,
           salary: rand(30_000..200_000),
           email: "#{first.downcase}.#{last.downcase}.#{unique_id}@example.com",
           department: DEPARTMENTS.sample,
+          currency: COUNTRY_CURRENCY.fetch(country),
           created_at: now,
           updated_at: now
         }

@@ -6,5 +6,6 @@ FactoryBot.define do
     country { 'India' }
     salary { 100_000 }
     department { 'Engineering' }
+    currency { 'INR' }
   end
 end

@@ -59,7 +59,8 @@ RSpec.describe Employee, type: :model do
       country: 'India',
       salary: 100_000,
       department: 'Engineering',
-      email: 'vishal@example.com'
+      email: 'vishal@example.com',
+      currency: 'INR'
     )
 
     duplicate = Employee.new(
@@ -68,7 +69,8 @@ RSpec.describe Employee, type: :model do
       country: 'USA',
       salary: 90_000,
       department: 'Design',
-      email: 'VISHAL@EXAMPLE.COM'
+      email: 'VISHAL@EXAMPLE.COM',
+      currency: 'USD'
     )
 
     expect(duplicate).not_to be_valid
