@@ -25,5 +25,19 @@ RSpec.describe 'EmployeeSeeder' do
         expect(last_names).to include(last)
       end
     end
+
+    it 'populates email and department on every seeded row with unique emails' do
+      EmployeeSeeder.seed!(count: 500)
+
+      expect(Employee.where(email: nil).count).to eq(0)
+      expect(Employee.where(department: nil).count).to eq(0)
+
+      expect(Employee.distinct.count(:email)).to eq(Employee.count)
+
+      Employee.limit(50).find_each do |employee|
+        expect(employee.email).to match(URI::MailTo::EMAIL_REGEXP)
+        expect(employee.department).to be_present
+      end
+    end
   end
 end
