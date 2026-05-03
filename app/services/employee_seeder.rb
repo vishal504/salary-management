@@ -5,6 +5,7 @@ class EmployeeSeeder
 
   JOB_TITLES = %w[Engineer Manager Designer Analyst Director].freeze
   COUNTRIES = %w[India USA Germany UK Canada Australia].freeze
+  DEPARTMENTS = %w[Engineering Sales Marketing Finance HR Operations].freeze
 
   def self.seed!(count: 10_000)
     new(count: count).call
@@ -22,14 +23,21 @@ class EmployeeSeeder
     raise ArgumentError, 'db/last_names.txt must contain at least one line' if last_names.empty?
 
     now = Time.current
+    email_offset = Employee.maximum(:id).to_i
 
     (0...@count).each_slice(BATCH_SIZE) do |slice|
-      rows = slice.map do
+      rows = slice.map do |i|
+        first = first_names.sample
+        last = last_names.sample
+        unique_id = email_offset + i + 1
+
         {
-          full_name: "#{first_names.sample} #{last_names.sample}",
+          full_name: "#{first} #{last}",
           job_title: JOB_TITLES.sample,
           country: COUNTRIES.sample,
           salary: rand(30_000..200_000),
+          email: "#{first.downcase}.#{last.downcase}.#{unique_id}@example.com",
+          department: DEPARTMENTS.sample,
           created_at: now,
           updated_at: now
         }
