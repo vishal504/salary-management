@@ -22,7 +22,9 @@ export default function EmployeeForm() {
         if (!cancelled) {
           form.setFieldsValue({
             full_name: employee.full_name,
+            email: employee.email,
             job_title: employee.job_title,
+            department: employee.department,
             country: employee.country,
             salary: employee.salary != null ? Number(employee.salary) : undefined,
           })
@@ -75,9 +77,26 @@ export default function EmployeeForm() {
             <Input autoComplete="name" />
           </Form.Item>
           <Form.Item
+            name="email"
+            label="Email"
+            rules={[
+              { required: true, message: 'Email is required' },
+              { type: 'email', message: 'Email must be valid' },
+            ]}
+          >
+            <Input autoComplete="email" />
+          </Form.Item>
+          <Form.Item
             name="job_title"
             label="Job title"
             rules={[{ required: true, message: 'Job title is required' }]}
+          >
+            <Input />
+          </Form.Item>
+          <Form.Item
+            name="department"
+            label="Department"
+            rules={[{ required: true, message: 'Department is required' }]}
           >
             <Input />
           </Form.Item>

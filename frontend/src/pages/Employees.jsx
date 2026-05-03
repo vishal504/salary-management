@@ -40,7 +40,9 @@ export default function Employees() {
 
   const columns = [
     { title: 'Name', dataIndex: 'full_name', key: 'full_name' },
+    { title: 'Email', dataIndex: 'email', key: 'email' },
     { title: 'Job title', dataIndex: 'job_title', key: 'job_title' },
+    { title: 'Department', dataIndex: 'department', key: 'department' },
     { title: 'Country', dataIndex: 'country', key: 'country' },
     {
       title: 'Salary',
