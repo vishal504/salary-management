@@ -41,6 +41,7 @@ RSpec.describe 'Insights API', type: :request do
         [
           {
             'country' => 'India',
+            'currency' => 'INR',
             'min_salary' => 50_000,
             'max_salary' => 200_000,
             'avg_salary' => 125_000,
@@ -49,6 +50,7 @@ RSpec.describe 'Insights API', type: :request do
           },
           {
             'country' => 'USA',
+            'currency' => 'USD',
             'min_salary' => 100_000,
             'max_salary' => 100_000,
             'avg_salary' => 100_000,
@@ -63,15 +65,47 @@ RSpec.describe 'Insights API', type: :request do
           {
             'job_title' => 'Engineer',
             'country' => 'India',
+            'currency' => 'INR',
             'avg_salary' => 125_000
           },
           {
             'job_title' => 'Manager',
             'country' => 'USA',
+            'currency' => 'USD',
             'avg_salary' => 100_000
           }
         ]
       )
+    end
+
+    it 'splits by_country aggregations when the same country has multiple currencies' do
+      Employee.create!(
+        full_name: 'Local Indian',
+        job_title: 'Engineer',
+        country: 'India',
+        salary: 50_000,
+        email: 'local.in@example.com',
+        department: 'Engineering',
+        currency: 'INR'
+      )
+      Employee.create!(
+        full_name: 'Expat in India',
+        job_title: 'Engineer',
+        country: 'India',
+        salary: 100_000,
+        email: 'expat.in@example.com',
+        department: 'Engineering',
+        currency: 'USD'
+      )
+
+      get '/api/v1/insights'
+
+      body = JSON.parse(response.body)
+      india_rows = body['by_country'].select { |row| row['country'] == 'India' }
+
+      expect(india_rows.map { |row| row['currency'] }).to contain_exactly('INR', 'USD')
+      expect(india_rows.find { |row| row['currency'] == 'INR' }['employee_count']).to eq(1)
+      expect(india_rows.find { |row| row['currency'] == 'USD' }['employee_count']).to eq(1)
     end
 
     it 'returns the top 5 highest-average-paying job titles globally' do
@@ -114,6 +148,7 @@ RSpec.describe 'Insights API', type: :request do
 
       expect(titles.first).to eq(
         'job_title' => 'Director',
+        'currency' => 'INR',
         'avg_salary' => 290_000,
         'employee_count' => 2
       )
