@@ -57,3 +57,13 @@
 - Related commits:
   - `abedf24` test: RED - add failing employee update request spec
   - `e28c801` feat: GREEN - add employee update API endpoint
+
+## Employees destroy API TDD
+
+- Prompt given: "continue" after completing update endpoint.
+- Accepted/modified:
+  - Added RED request spec in `spec/requests/employees_spec.rb` for `DELETE /api/v1/employees/:id`.
+  - Added GREEN route and controller `destroy` action returning HTTP 204 No Content.
+- Related commits:
+  - `9621e55` test: RED - add failing employee destroy request spec
+  - `780eea9` feat: GREEN - add employee destroy API endpoint
