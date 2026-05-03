@@ -1,16 +1,14 @@
 # Salary Management
 
-A small, usable salary management tool for HR. Supports CRUD on employees and a salary-insights view (min / max / avg salary by country, and average salary by job title and country).
+A small, usable salary management tool for HR. Supports CRUD on employees and a salary-insights view with min / max / average / median salary by country, average salary by job title and country, and the top-paying job titles globally — all aggregations grouped by currency.
 
 Built as a Rails 8 API + React (Vite) SPA in a monorepo.
-
-> **Demo video:** `TODO: paste link here after recording`
 
 ## Stack
 
 - **Backend:** Ruby on Rails 8.1 (API mode), Ruby 3.3.1, SQLite
 - **Frontend:** React 19 + Vite, Ant Design, React Router, axios
-- **Tests:** RSpec (model, request, service, db specs)
+- **Tests:** RSpec (model, request, service, db specs) + Vitest + React Testing Library on the SPA
 
 ## Repository layout
 
@@ -20,6 +18,9 @@ salary-api/
 │   ├── controllers/api/v1/   # Employees + Insights JSON endpoints
 │   ├── models/employee.rb    # Validations
 │   └── services/employee_seeder.rb
+├── bin/
+│   ├── dev                   # Runs Rails + Vite together via foreman
+│   └── foreman               # Committed binstub (used by bin/dev)
 ├── db/
 │   ├── first_names.txt
 │   ├── last_names.txt
@@ -29,8 +30,11 @@ salary-api/
 │   └── src/
 │       ├── api/              # axios client + endpoint wrappers
 │       ├── layout/           # AppLayout (Ant Design)
-│       └── pages/            # Employees, EmployeeForm, Insights
+│       ├── pages/            # Employees, EmployeeForm, Insights
+│       │   └── __tests__/    # Vitest specs
+│       └── test/             # Vitest setup (jest-dom, matchMedia shim)
 ├── spec/                     # RSpec tests
+├── Procfile.dev              # web: Rails on :3000, js: Vite on :5173
 └── docs/
     ├── planning.md
     ├── architecture.md
@@ -80,7 +84,7 @@ cd ..
 bin/dev
 ```
 
-This runs both processes via [`foreman`](https://github.com/ddollar/foreman) using `Procfile.dev` (Rails on `:3000` and Vite on `:5173`). On first run it `gem install foreman` if needed. Ctrl-C stops both.
+This runs both processes via [`foreman`](https://github.com/ddollar/foreman) using `Procfile.dev` (Rails on `:3000` and Vite on `:5173`). `foreman` is a `Gemfile` dependency and `bin/foreman` is a committed binstub, so `bundle install` is enough — no system-wide gem installs required. Ctrl-C stops both.
 
 ### Option B — Two terminals
 
