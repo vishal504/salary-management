@@ -24,6 +24,28 @@ RSpec.describe 'Employees API', type: :request do
       expect(body.size).to eq(2)
       expect(body.map { |employee| employee['full_name'] }).to contain_exactly('Vishal Gupta', 'Neha Gupta')
     end
+
+    it 'returns paginated employees with meta when page and per_page are set' do
+      5.times do |i|
+        Employee.create!(
+          full_name: "Person #{i}",
+          job_title: 'Engineer',
+          country: 'India',
+          salary: 50_000 + i
+        )
+      end
+
+      get '/api/v1/employees', params: { page: 1, per_page: 2 }
+
+      expect(response).to have_http_status(:ok)
+
+      body = JSON.parse(response.body)
+      expect(body['employees'].size).to eq(2)
+      expect(body['meta']['page']).to eq(1)
+      expect(body['meta']['per_page']).to eq(2)
+      expect(body['meta']['total_count']).to eq(5)
+      expect(body['meta']['total_pages']).to eq(3)
+    end
   end
 
   describe 'POST /api/v1/employees' do
