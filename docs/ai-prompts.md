@@ -124,3 +124,13 @@
 - Related commits:
   - `def2e0e` feat: optional search filter on employees index API
   - `ce88542` feat(frontend): HR app shell with employees, forms, and insights
+
+## API error envelope TDD
+
+- Prompt given: assessment-readiness audit flagged that `create!`/`update!` and `find` were producing Rails' HTML 500/404 pages instead of structured JSON; the React `EmployeeForm` already expected `{ errors: [...] }` / `{ error: '...' }` from the API.
+- Accepted/modified:
+  - Added RED request specs in `spec/requests/employees_spec.rb` for `POST /api/v1/employees` and `PUT /api/v1/employees/:id` returning HTTP 422 with an `errors` array, and `GET /api/v1/employees/:id` returning HTTP 404 with an `error` string when the record is missing.
+  - Added GREEN `rescue_from ActiveRecord::RecordInvalid` (422 + `record.errors.full_messages`) and `rescue_from ActiveRecord::RecordNotFound` (404 + `"<Model> not found"`) in `ApplicationController`.
+- Related commits:
+  - `eda78de` test: RED - add failing specs for 422 validation and 404 not-found JSON envelopes
+  - `ccd72f3` feat: GREEN - return JSON 422/404 envelopes from API error handlers
