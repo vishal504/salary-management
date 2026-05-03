@@ -17,3 +17,13 @@
 - Related commits:
   - `5f6cbcf` test: RED - add failing CORS allow-origin request spec
   - `5a79990` feat: GREEN - enable CORS for local React frontend
+
+## Employees index API TDD
+
+- Prompt given: "continue" to begin Employee CRUD API endpoint work.
+- Accepted/modified:
+  - Added RED request spec in `spec/requests/employees_spec.rb` asserting `GET /api/v1/employees` returns stored employees as JSON.
+  - Added GREEN route and controller action for `GET /api/v1/employees`.
+- Related commits:
+  - `a914fff` test: RED - add failing employees index request spec
+  - `aa97366` feat: GREEN - add employees index API endpoint
