@@ -167,3 +167,27 @@
   - `82adf4c` test: RED - assert top_paying_job_titles returns top 5 by avg salary
   - `5e0a4a3` feat: GREEN - expose top_paying_job_titles in insights endpoint
   - `620e666` feat(frontend): show median salary column and top paying job titles section
+
+## Currency field TDD
+
+- Prompt given: HR review noted that salary is dimensionless without a currency, especially in a multi-country dataset where salary numbers across India, USA, Germany, etc. are not comparable.
+- Accepted/modified:
+  - Added RED model specs asserting presence and 3-letter uppercase ISO format for `currency`.
+  - Added GREEN migration `20260503220000_add_currency_to_employees.rb`, model validation `format: { with: /\A[A-Z]{3}\z/ }`, and `currency` permitted by `Api::V1::EmployeesController`.
+  - Updated FactoryBot factory and `EmployeeSeeder` (with a country->currency map: India->INR, USA->USD, Germany->EUR, UK->GBP, Canada->CAD, Australia->AUD).
+  - Cascading test updates to provide `currency` for valid employees and assert it round-trips through the API.
+  - React form gets a Currency `Select` of the six ISO codes; the Employees table renders `salary + currency` and adds a Currency column.
+- Related commits:
+  - `a5e408c` test: RED - add failing specs for currency presence and ISO 3-letter format
+  - `dbf8103` feat: GREEN - add currency field with ISO format validation and API plumbing
+  - `7ef7eca` feat(frontend): currency select on form, currency column on employees table, and salary input strictness
+
+## Salary input strictness
+
+- Prompt given: report that the salary field "accepts letters along with numbers". Investigation showed Rails' numericality validator already rejects strings like '100abc' on the model, but the React `InputNumber` allowed letters mid-typing without stripping them.
+- Accepted/modified:
+  - Frontend: added a `parser` to the salary `InputNumber` that strips any non-digit/non-decimal character on entry, plus a `type: 'number'` form rule.
+  - Backend: added a characterization spec asserting `salary` rejects '100abc', 'abc123', '100.5.5', 'abc' so the validator's behavior is locked in.
+- Related commits:
+  - `7ef7eca` feat(frontend): currency select on form, currency column on employees table, and salary input strictness
+  - `23be65b` test: lock in salary numericality rejecting non-numeric input

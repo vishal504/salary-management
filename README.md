@@ -146,7 +146,7 @@ Base path: `/api/v1`
 |--------|------|-------------|
 | GET    | `/employees`              | Paginated list. Query params: `page` (default 1), `per_page` (default 25, max 100), `search`. Returns `{ employees, meta }`. |
 | GET    | `/employees/:id`          | Show one employee. Returns 404 with `{ error }` if not found. |
-| POST   | `/employees`              | Create. Body: `{ employee: { full_name, email, job_title, department, country, salary } }`. Returns 422 with `{ errors: [...] }` on validation failure. |
+| POST   | `/employees`              | Create. Body: `{ employee: { full_name, email, job_title, department, country, salary, currency } }`. `currency` is a 3-letter ISO code (e.g. `INR`, `USD`). Returns 422 with `{ errors: [...] }` on validation failure. |
 | PUT    | `/employees/:id`          | Update. Same body shape, all fields optional. Same 422 envelope on validation failure. |
 | DELETE | `/employees/:id`          | Delete. Returns 204. |
 | GET    | `/insights`               | `{ by_country: [...], by_job_title_country: [...], top_paying_job_titles: [...] }` aggregations. Each `by_country` row includes `min_salary`, `max_salary`, `avg_salary`, `median_salary`, and `employee_count`. `top_paying_job_titles` returns up to 5 highest-average-paying titles globally. |

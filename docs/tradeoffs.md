@@ -25,6 +25,11 @@
 - **Why:** simplest correct implementation for MVP dataset sizes.
 - **Cost:** heavy analytics would need pre-aggregation/materialized views/caches.
 
+## Cross-currency salary aggregations
+
+- **Why:** Each employee carries their own `currency` (ISO 4217), but the insights endpoint groups salaries by country only and reports raw numbers. In the seeded dataset country and currency map 1:1 (India→INR, USA→USD, etc.), so the aggregations are coherent in practice.
+- **Cost:** if HR creates expat-style employees who keep a non-local currency (e.g. a Canadian on USD comp working from London), the by-country aggregation will mix amounts across currencies and produce a misleading number. Robust fix would be either grouping by `(country, currency)` or normalizing to a base currency via FX rates; both are out of scope for the MVP. The Employees table renders `<salary> <currency>` per row so the per-employee value is always unambiguous.
+
 ## Search implemented in SQL `LIKE`
 
 - **Why:** small feature, works across name/title/country without extra services.
