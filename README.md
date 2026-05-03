@@ -74,7 +74,15 @@ cd ..
 
 ## Running the app locally
 
-You need **two terminals**:
+### Option A — Single command (recommended)
+
+```bash
+bin/dev
+```
+
+This runs both processes via [`foreman`](https://github.com/ddollar/foreman) using `Procfile.dev` (Rails on `:3000` and Vite on `:5173`). On first run it `gem install foreman` if needed. Ctrl-C stops both.
+
+### Option B — Two terminals
 
 **Terminal 1 — Rails API (port 3000):**
 
@@ -89,7 +97,7 @@ cd frontend
 npm run dev
 ```
 
-Now open: **http://localhost:5173**
+Either way, open: **http://localhost:5173**
 
 The Vite dev server proxies `/api/*` to `http://127.0.0.1:3000` (see `frontend/vite.config.js`), so the SPA can call the Rails API without CORS issues. CORS is also configured server-side for `http://localhost:5173`.
 

@@ -51,3 +51,8 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 end
+
+group :development do
+  # Run multiple processes (rails + vite) from a single bin/dev command via Procfile.dev
+  gem "foreman", require: false
+end
