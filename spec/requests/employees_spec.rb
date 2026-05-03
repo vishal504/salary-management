@@ -48,4 +48,26 @@ RSpec.describe 'Employees API', type: :request do
       expect(body['salary'].to_f).to eq(95_000.0)
     end
   end
+
+  describe 'GET /api/v1/employees/:id' do
+    it 'returns the requested employee' do
+      employee = Employee.create!(
+        full_name: 'Riya Patel',
+        job_title: 'Designer',
+        country: 'India',
+        salary: 88_000
+      )
+
+      get "/api/v1/employees/#{employee.id}"
+
+      expect(response).to have_http_status(:ok)
+
+      body = JSON.parse(response.body)
+      expect(body['id']).to eq(employee.id)
+      expect(body['full_name']).to eq('Riya Patel')
+      expect(body['job_title']).to eq('Designer')
+      expect(body['country']).to eq('India')
+      expect(body['salary'].to_f).to eq(88_000.0)
+    end
+  end
 end
