@@ -1,9 +1,18 @@
 import { useEffect, useState } from 'react'
-import { Button, Card, Form, Input, InputNumber, Space, Typography, message } from 'antd'
+import { Button, Card, Form, Input, InputNumber, Select, Space, Typography, message } from 'antd'
 import { useNavigate, useParams } from 'react-router-dom'
 import { createEmployee, getEmployee, updateEmployee } from '../api/employees.js'
 
 const { Title } = Typography
+
+const CURRENCY_OPTIONS = [
+  { value: 'INR', label: 'INR — Indian Rupee' },
+  { value: 'USD', label: 'USD — US Dollar' },
+  { value: 'EUR', label: 'EUR — Euro' },
+  { value: 'GBP', label: 'GBP — British Pound' },
+  { value: 'CAD', label: 'CAD — Canadian Dollar' },
+  { value: 'AUD', label: 'AUD — Australian Dollar' },
+]
 
 export default function EmployeeForm() {
   const { id } = useParams()
@@ -27,6 +36,7 @@ export default function EmployeeForm() {
             department: employee.department,
             country: employee.country,
             salary: employee.salary != null ? Number(employee.salary) : undefined,
+            currency: employee.currency,
           })
         }
       } catch {
@@ -110,9 +120,29 @@ export default function EmployeeForm() {
           <Form.Item
             name="salary"
             label="Salary"
-            rules={[{ required: true, message: 'Salary is required' }]}
+            rules={[
+              { required: true, message: 'Salary is required' },
+              { type: 'number', min: 1, message: 'Salary must be a positive number' },
+            ]}
           >
-            <InputNumber min={1} step={1000} style={{ width: '100%' }} />
+            <InputNumber
+              min={1}
+              step={1000}
+              style={{ width: '100%' }}
+              parser={(value) => (value ? value.replace(/[^\d.]/g, '') : '')}
+            />
+          </Form.Item>
+          <Form.Item
+            name="currency"
+            label="Currency"
+            rules={[{ required: true, message: 'Currency is required' }]}
+          >
+            <Select
+              options={CURRENCY_OPTIONS}
+              placeholder="Select currency"
+              showSearch
+              optionFilterProp="label"
+            />
           </Form.Item>
           <Form.Item>
             <Space>

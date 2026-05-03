@@ -46,10 +46,14 @@ export default function Employees() {
     { title: 'Country', dataIndex: 'country', key: 'country' },
     {
       title: 'Salary',
-      dataIndex: 'salary',
       key: 'salary',
-      render: (v) => (v == null ? '—' : Number(v).toLocaleString()),
+      render: (_, record) => {
+        if (record.salary == null) return '—'
+        const amount = Number(record.salary).toLocaleString()
+        return record.currency ? `${amount} ${record.currency}` : amount
+      },
     },
+    { title: 'Currency', dataIndex: 'currency', key: 'currency' },
     {
       title: 'Actions',
       key: 'actions',
