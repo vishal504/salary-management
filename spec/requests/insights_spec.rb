@@ -70,5 +70,49 @@ RSpec.describe 'Insights API', type: :request do
         ]
       )
     end
+
+    it 'returns the top 5 highest-average-paying job titles globally' do
+      titles_with_salaries = {
+        'Director'   => [300_000, 280_000],
+        'Manager'    => [180_000, 220_000],
+        'Engineer'   => [120_000, 100_000],
+        'Designer'   => [95_000, 105_000],
+        'Analyst'    => [75_000, 85_000],
+        'Recruiter'  => [60_000, 70_000]
+      }
+
+      i = 0
+      titles_with_salaries.each do |title, salaries|
+        salaries.each do |salary|
+          Employee.create!(
+            full_name: "Person #{i}",
+            job_title: title,
+            country: 'India',
+            salary: salary,
+            email: "p#{i}@example.com",
+            department: 'Engineering'
+          )
+          i += 1
+        end
+      end
+
+      get '/api/v1/insights'
+      expect(response).to have_http_status(:ok)
+
+      body = JSON.parse(response.body)
+      titles = body['top_paying_job_titles']
+      expect(titles).to be_an(Array)
+      expect(titles.size).to eq(5)
+
+      expect(titles.map { |row| row['job_title'] }).to eq(
+        %w[Director Manager Engineer Designer Analyst]
+      )
+
+      expect(titles.first).to eq(
+        'job_title' => 'Director',
+        'avg_salary' => 290_000,
+        'employee_count' => 2
+      )
+    end
   end
 end
