@@ -107,3 +107,13 @@
 - Related commits:
   - `da6d39b` test: RED - add failing employees index pagination request spec
   - `b1ba2fd` feat: GREEN - paginate employees index with meta
+
+## React frontend (start)
+
+- Prompt given: "start with react".
+- Accepted/modified:
+  - Added optional `search` query on `GET /api/v1/employees` (case-insensitive match on name, job title, country) with request spec, for usable table search with pagination.
+  - Replaced Vite starter UI with React Router + Ant Design: layout, `/employees` table (pagination, search, delete), `/employees/new` and `/employees/:id/edit` forms, `/insights` dashboard tables; axios client; Vite dev proxy to Rails `127.0.0.1:3000`; `frontend/.env.example` for `VITE_API_BASE_URL` in production.
+- Related commits:
+  - `def2e0e` feat: optional search filter on employees index API
+  - `ce88542` feat(frontend): HR app shell with employees, forms, and insights
