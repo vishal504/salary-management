@@ -15,6 +15,12 @@ module Api
         render json: employee, status: :created
       end
 
+      def update
+        employee = Employee.find(params[:id])
+        employee.update!(employee_params)
+        render json: employee
+      end
+
       private
 
       def employee_params
