@@ -25,4 +25,66 @@ RSpec.describe Employee, type: :model do
     employee = Employee.new(full_name: 'Vishal Gupta', job_title: 'Engineer', country: 'India', salary: 0)
     expect(employee).not_to be_valid
   end
+
+  it 'is invalid without an email' do
+    employee = Employee.new(
+      full_name: 'Vishal Gupta',
+      job_title: 'Engineer',
+      country: 'India',
+      salary: 100_000,
+      department: 'Engineering',
+      email: nil
+    )
+    expect(employee).not_to be_valid
+    expect(employee.errors[:email]).to be_present
+  end
+
+  it 'is invalid with a malformed email' do
+    employee = Employee.new(
+      full_name: 'Vishal Gupta',
+      job_title: 'Engineer',
+      country: 'India',
+      salary: 100_000,
+      department: 'Engineering',
+      email: 'not-an-email'
+    )
+    expect(employee).not_to be_valid
+    expect(employee.errors[:email]).to be_present
+  end
+
+  it 'is invalid when email is already taken (case-insensitive)' do
+    Employee.create!(
+      full_name: 'Vishal Gupta',
+      job_title: 'Engineer',
+      country: 'India',
+      salary: 100_000,
+      department: 'Engineering',
+      email: 'vishal@example.com'
+    )
+
+    duplicate = Employee.new(
+      full_name: 'Other Person',
+      job_title: 'Designer',
+      country: 'USA',
+      salary: 90_000,
+      department: 'Design',
+      email: 'VISHAL@EXAMPLE.COM'
+    )
+
+    expect(duplicate).not_to be_valid
+    expect(duplicate.errors[:email]).to be_present
+  end
+
+  it 'is invalid without a department' do
+    employee = Employee.new(
+      full_name: 'Vishal Gupta',
+      job_title: 'Engineer',
+      country: 'India',
+      salary: 100_000,
+      email: 'vishal@example.com',
+      department: nil
+    )
+    expect(employee).not_to be_valid
+    expect(employee.errors[:department]).to be_present
+  end
 end
