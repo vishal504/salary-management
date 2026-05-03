@@ -252,6 +252,66 @@ RSpec.describe 'Employees API', type: :request do
     end
   end
 
+  describe 'currency validation through the API' do
+    it 'returns 422 when currency is missing on create' do
+      post '/api/v1/employees', params: {
+        employee: {
+          full_name: 'No Currency',
+          job_title: 'Engineer',
+          country: 'India',
+          salary: 95_000,
+          email: 'no.currency@example.com',
+          department: 'Engineering'
+        }
+      }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      body = JSON.parse(response.body)
+      expect(body['errors']).to include(match(/currency/i))
+      expect(body['errors']).to include(match(/blank/i))
+    end
+
+    it 'returns 422 when currency is malformed on create (lowercase, wrong length)' do
+      post '/api/v1/employees', params: {
+        employee: {
+          full_name: 'Bad Currency',
+          job_title: 'Engineer',
+          country: 'India',
+          salary: 95_000,
+          email: 'bad.currency@example.com',
+          department: 'Engineering',
+          currency: 'usdx'
+        }
+      }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      body = JSON.parse(response.body)
+      expect(body['errors']).to include(match(/currency.*3-letter ISO/i))
+    end
+
+    it 'returns 422 when currency is malformed on update and leaves the record unchanged' do
+      employee = Employee.create!(
+        full_name: 'Existing',
+        job_title: 'Engineer',
+        country: 'India',
+        salary: 95_000,
+        email: 'existing@example.com',
+        department: 'Engineering',
+        currency: 'INR'
+      )
+
+      put "/api/v1/employees/#{employee.id}", params: {
+        employee: { currency: 'inr' }
+      }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      body = JSON.parse(response.body)
+      expect(body['errors']).to include(match(/currency.*3-letter ISO/i))
+
+      expect(employee.reload.currency).to eq('INR')
+    end
+  end
+
   describe 'DELETE /api/v1/employees/:id' do
     it 'deletes the employee' do
       employee = Employee.create!(
