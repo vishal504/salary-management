@@ -5,9 +5,13 @@
 
 # Read more: https://github.com/cyu/rack-cors
 
+# Comma-separated list, e.g. "http://localhost:5173,https://your-app.vercel.app"
+allowed_origins = ENV.fetch("FRONTEND_ORIGINS", "http://localhost:5173").split(",").map(&:strip).reject(&:blank?)
+allowed_origins = ["http://localhost:5173"] if allowed_origins.empty?
+
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins 'http://localhost:5173'
+    origins(*allowed_origins)
 
     resource '*',
       headers: :any,
