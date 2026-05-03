@@ -1,3 +1,10 @@
+## Other artifacts (non-prompt)
+
+- Planning / scope: [`planning.md`](./planning.md)
+- Architecture: [`architecture.md`](./architecture.md)
+- Tradeoffs: [`tradeoffs.md`](./tradeoffs.md)
+- Performance: [`performance.md`](./performance.md)
+
 ## Salary validation TDD
 
 - Prompt given: "continue" after completing salary presence; proceed with strict RED -> GREEN workflow.
