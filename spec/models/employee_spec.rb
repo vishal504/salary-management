@@ -20,4 +20,9 @@ RSpec.describe Employee, type: :model do
     employee = Employee.new(full_name: 'Vishal Gupta', job_title: 'Engineer', country: 'India', salary: nil)
     expect(employee).not_to be_valid
   end
+
+  it 'is invalid with a non-positive salary' do
+    employee = Employee.new(full_name: 'Vishal Gupta', job_title: 'Engineer', country: 'India', salary: 0)
+    expect(employee).not_to be_valid
+  end
 end
