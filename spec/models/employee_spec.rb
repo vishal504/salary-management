@@ -87,4 +87,47 @@ RSpec.describe Employee, type: :model do
     expect(employee).not_to be_valid
     expect(employee.errors[:department]).to be_present
   end
+
+  it 'is invalid without a currency' do
+    employee = Employee.new(
+      full_name: 'Vishal Gupta',
+      job_title: 'Engineer',
+      country: 'India',
+      salary: 100_000,
+      email: 'vishal@example.com',
+      department: 'Engineering',
+      currency: nil
+    )
+    expect(employee).not_to be_valid
+    expect(employee.errors[:currency]).to be_present
+  end
+
+  it 'is invalid with a malformed currency code' do
+    %w[us usd USDD 12A].each do |bad|
+      employee = Employee.new(
+        full_name: 'Vishal Gupta',
+        job_title: 'Engineer',
+        country: 'India',
+        salary: 100_000,
+        email: "vishal+#{bad}@example.com",
+        department: 'Engineering',
+        currency: bad
+      )
+      expect(employee).not_to be_valid, "expected #{bad.inspect} to be invalid"
+      expect(employee.errors[:currency]).to be_present
+    end
+  end
+
+  it 'is valid with a 3-letter uppercase ISO currency code' do
+    employee = Employee.new(
+      full_name: 'Vishal Gupta',
+      job_title: 'Engineer',
+      country: 'India',
+      salary: 100_000,
+      email: 'vishal@example.com',
+      department: 'Engineering',
+      currency: 'INR'
+    )
+    expect(employee).to be_valid
+  end
 end
