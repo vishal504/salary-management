@@ -132,4 +132,20 @@ RSpec.describe Employee, type: :model do
     )
     expect(employee).to be_valid
   end
+
+  it 'is invalid when salary contains non-numeric characters' do
+    %w[100abc abc123 100.5.5 abc].each do |bad|
+      employee = Employee.new(
+        full_name: 'Vishal Gupta',
+        job_title: 'Engineer',
+        country: 'India',
+        salary: bad,
+        email: "vishal+#{bad.tr('.', '_')}@example.com",
+        department: 'Engineering',
+        currency: 'INR'
+      )
+      expect(employee).not_to be_valid, "expected salary #{bad.inspect} to be invalid"
+      expect(employee.errors[:salary]).to be_present
+    end
+  end
 end
