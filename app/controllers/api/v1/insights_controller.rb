@@ -15,6 +15,7 @@ module Api
         maxs = Employee.group(:country).maximum(:salary)
         avgs = Employee.group(:country).average(:salary)
         counts = Employee.group(:country).count
+        medians = medians_by_country
 
         counts.keys.sort.map do |country|
           {
@@ -22,6 +23,7 @@ module Api
             min_salary: salary_as_int(mins[country]),
             max_salary: salary_as_int(maxs[country]),
             avg_salary: salary_as_int(avgs[country]),
+            median_salary: salary_as_int(medians[country]),
             employee_count: counts[country]
           }
         end
@@ -36,6 +38,24 @@ module Api
             country: country,
             avg_salary: salary_as_int(avgs[[job_title, country]])
           }
+        end
+      end
+
+      def medians_by_country
+        Employee.pluck(:country, :salary).group_by(&:first).transform_values do |pairs|
+          sorted = pairs.map { |(_country, salary)| salary }.sort
+          median_of(sorted)
+        end
+      end
+
+      def median_of(sorted_values)
+        size = sorted_values.size
+        return 0 if size.zero?
+
+        if size.odd?
+          sorted_values[size / 2]
+        else
+          (sorted_values[size / 2 - 1] + sorted_values[size / 2]) / 2.0
         end
       end
 
