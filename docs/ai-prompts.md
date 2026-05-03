@@ -47,3 +47,13 @@
 - Related commits:
   - `54d5cf9` test: RED - add failing employee show request spec
   - `71a947e` feat: GREEN - add employee show API endpoint
+
+## Employees update API TDD
+
+- Prompt given: "continue" after completing show endpoint.
+- Accepted/modified:
+  - Added RED request spec in `spec/requests/employees_spec.rb` for `PUT /api/v1/employees/:id`.
+  - Added GREEN route and controller `update` action with strong params.
+- Related commits:
+  - `abedf24` test: RED - add failing employee update request spec
+  - `e28c801` feat: GREEN - add employee update API endpoint
