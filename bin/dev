@@ -1,3 +1,8 @@
 #!/usr/bin/env sh
 
-exec bundle exec foreman start -f Procfile.dev "$@"
+if [ ! -x bin/foreman ]; then
+  echo "Generating bin/foreman binstub..."
+  bundle binstubs foreman
+fi
+
+exec bin/foreman start -f Procfile.dev "$@"
