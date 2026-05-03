@@ -5,6 +5,11 @@ module Api
         render json: Employee.order(:id)
       end
 
+      def show
+        employee = Employee.find(params[:id])
+        render json: employee
+      end
+
       def create
         employee = Employee.create!(employee_params)
         render json: employee, status: :created
