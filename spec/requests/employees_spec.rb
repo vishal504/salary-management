@@ -7,13 +7,17 @@ RSpec.describe 'Employees API', type: :request do
         full_name: 'Vishal Gupta',
         job_title: 'Engineer',
         country: 'India',
-        salary: 100_000
+        salary: 100_000,
+        email: 'vishal@example.com',
+        department: 'Engineering'
       )
       Employee.create!(
         full_name: 'Neha Gupta',
         job_title: 'Manager',
         country: 'India',
-        salary: 120_000
+        salary: 120_000,
+        email: 'neha@example.com',
+        department: 'Operations'
       )
 
       get '/api/v1/employees'
@@ -35,7 +39,9 @@ RSpec.describe 'Employees API', type: :request do
           full_name: "Person #{i}",
           job_title: 'Engineer',
           country: 'India',
-          salary: 50_000 + i
+          salary: 50_000 + i,
+          email: "person#{i}@example.com",
+          department: 'Engineering'
         )
       end
 
@@ -56,19 +62,25 @@ RSpec.describe 'Employees API', type: :request do
         full_name: 'FilterAlpha One',
         job_title: 'Engineer',
         country: 'India',
-        salary: 60_000
+        salary: 60_000,
+        email: 'filter1@example.com',
+        department: 'Engineering'
       )
       Employee.create!(
         full_name: 'Other Person',
         job_title: 'FilterAlpha Role',
         country: 'USA',
-        salary: 70_000
+        salary: 70_000,
+        email: 'filter2@example.com',
+        department: 'Sales'
       )
       Employee.create!(
         full_name: 'Third',
         job_title: 'Analyst',
         country: 'FilterAlpha Land',
-        salary: 80_000
+        salary: 80_000,
+        email: 'filter3@example.com',
+        department: 'Finance'
       )
 
       get '/api/v1/employees', params: { search: 'filteralpha', per_page: 10 }
@@ -92,7 +104,9 @@ RSpec.describe 'Employees API', type: :request do
             full_name: 'Asha Sharma',
             job_title: 'Engineer',
             country: 'India',
-            salary: 95_000
+            salary: 95_000,
+            email: 'asha@example.com',
+            department: 'Engineering'
           }
         }
       end.to change(Employee, :count).by(1)
@@ -104,6 +118,8 @@ RSpec.describe 'Employees API', type: :request do
       expect(body['job_title']).to eq('Engineer')
       expect(body['country']).to eq('India')
       expect(body['salary'].to_f).to eq(95_000.0)
+      expect(body['email']).to eq('asha@example.com')
+      expect(body['department']).to eq('Engineering')
     end
 
     it 'returns 422 with errors array when params are invalid' do
@@ -113,7 +129,9 @@ RSpec.describe 'Employees API', type: :request do
             full_name: '',
             job_title: 'Engineer',
             country: 'India',
-            salary: 0
+            salary: 0,
+            email: 'not-an-email',
+            department: ''
           }
         }
       end.not_to change(Employee, :count)
@@ -132,7 +150,9 @@ RSpec.describe 'Employees API', type: :request do
         full_name: 'Riya Patel',
         job_title: 'Designer',
         country: 'India',
-        salary: 88_000
+        salary: 88_000,
+        email: 'riya@example.com',
+        department: 'Design'
       )
 
       get "/api/v1/employees/#{employee.id}"
@@ -145,6 +165,8 @@ RSpec.describe 'Employees API', type: :request do
       expect(body['job_title']).to eq('Designer')
       expect(body['country']).to eq('India')
       expect(body['salary'].to_f).to eq(88_000.0)
+      expect(body['email']).to eq('riya@example.com')
+      expect(body['department']).to eq('Design')
     end
 
     it 'returns 404 with an error message when the employee does not exist' do
@@ -163,13 +185,16 @@ RSpec.describe 'Employees API', type: :request do
         full_name: 'Karan Singh',
         job_title: 'Engineer',
         country: 'India',
-        salary: 90_000
+        salary: 90_000,
+        email: 'karan@example.com',
+        department: 'Engineering'
       )
 
       put "/api/v1/employees/#{employee.id}", params: {
         employee: {
           job_title: 'Lead Engineer',
-          salary: 110_000
+          salary: 110_000,
+          department: 'Platform Engineering'
         }
       }
 
@@ -178,10 +203,12 @@ RSpec.describe 'Employees API', type: :request do
       body = JSON.parse(response.body)
       expect(body['job_title']).to eq('Lead Engineer')
       expect(body['salary'].to_f).to eq(110_000.0)
+      expect(body['department']).to eq('Platform Engineering')
 
       employee.reload
       expect(employee.job_title).to eq('Lead Engineer')
       expect(employee.salary.to_f).to eq(110_000.0)
+      expect(employee.department).to eq('Platform Engineering')
     end
 
     it 'returns 422 with errors array when update params are invalid' do
@@ -189,7 +216,9 @@ RSpec.describe 'Employees API', type: :request do
         full_name: 'Karan Singh',
         job_title: 'Engineer',
         country: 'India',
-        salary: 90_000
+        salary: 90_000,
+        email: 'karan@example.com',
+        department: 'Engineering'
       )
 
       put "/api/v1/employees/#{employee.id}", params: {
@@ -212,7 +241,9 @@ RSpec.describe 'Employees API', type: :request do
         full_name: 'Meera Joshi',
         job_title: 'Analyst',
         country: 'India',
-        salary: 75_000
+        salary: 75_000,
+        email: 'meera@example.com',
+        department: 'Finance'
       )
 
       expect do

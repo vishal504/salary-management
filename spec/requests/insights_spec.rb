@@ -7,19 +7,25 @@ RSpec.describe 'Insights API', type: :request do
         full_name: 'One India',
         job_title: 'Engineer',
         country: 'India',
-        salary: 50_000
+        salary: 50_000,
+        email: 'one.india@example.com',
+        department: 'Engineering'
       )
       Employee.create!(
         full_name: 'Two India',
         job_title: 'Engineer',
         country: 'India',
-        salary: 200_000
+        salary: 200_000,
+        email: 'two.india@example.com',
+        department: 'Engineering'
       )
       Employee.create!(
         full_name: 'One USA',
         job_title: 'Manager',
         country: 'USA',
-        salary: 100_000
+        salary: 100_000,
+        email: 'one.usa@example.com',
+        department: 'Operations'
       )
 
       get '/api/v1/insights'
