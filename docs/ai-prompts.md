@@ -7,3 +7,13 @@
 - Related commits:
   - `8c6d97f` test: RED - add failing non-positive salary spec
   - `a65035a` feat: GREEN - enforce salary greater than zero
+
+## CORS setup TDD
+
+- Prompt given: "yes" to continue with the next feature after model validations.
+- Accepted/modified:
+  - Added RED request spec in `spec/requests/cors_spec.rb` to assert allow-origin header for frontend localhost.
+  - Added GREEN implementation with `rack-cors` gem and middleware config in `config/initializers/cors.rb`.
+- Related commits:
+  - `5f6cbcf` test: RED - add failing CORS allow-origin request spec
+  - `5a79990` feat: GREEN - enable CORS for local React frontend
