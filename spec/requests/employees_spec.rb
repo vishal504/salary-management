@@ -50,6 +50,38 @@ RSpec.describe 'Employees API', type: :request do
       expect(body['meta']['total_count']).to eq(5)
       expect(body['meta']['total_pages']).to eq(3)
     end
+
+    it 'filters employees when search matches full name, job title, or country' do
+      Employee.create!(
+        full_name: 'FilterAlpha One',
+        job_title: 'Engineer',
+        country: 'India',
+        salary: 60_000
+      )
+      Employee.create!(
+        full_name: 'Other Person',
+        job_title: 'FilterAlpha Role',
+        country: 'USA',
+        salary: 70_000
+      )
+      Employee.create!(
+        full_name: 'Third',
+        job_title: 'Analyst',
+        country: 'FilterAlpha Land',
+        salary: 80_000
+      )
+
+      get '/api/v1/employees', params: { search: 'filteralpha', per_page: 10 }
+
+      expect(response).to have_http_status(:ok)
+      body = JSON.parse(response.body)
+      expect(body['meta']['total_count']).to eq(3)
+      expect(body['employees'].map { |e| e['full_name'] }).to contain_exactly(
+        'FilterAlpha One',
+        'Other Person',
+        'Third'
+      )
+    end
   end
 
   describe 'POST /api/v1/employees' do

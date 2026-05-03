@@ -7,6 +7,7 @@ module Api
         per_page = [[raw_per_page, 1].max, 100].min
 
         scope = Employee.order(:id)
+        scope = apply_search_filter(scope, params[:search])
         total_count = scope.count
         employees = scope.offset((page - 1) * per_page).limit(per_page)
         total_pages = total_count.zero? ? 0 : (total_count.to_f / per_page).ceil
@@ -45,6 +46,17 @@ module Api
       end
 
       private
+
+      def apply_search_filter(scope, raw_search)
+        term = raw_search.to_s.strip
+        return scope if term.blank?
+
+        pattern = "%#{ActiveRecord::Base.sanitize_sql_like(term.downcase)}%"
+        scope.where(
+          'LOWER(full_name) LIKE :p OR LOWER(job_title) LIKE :p OR LOWER(country) LIKE :p',
+          p: pattern
+        )
+      end
 
       def employee_params
         params.require(:employee).permit(:full_name, :job_title, :country, :salary)
