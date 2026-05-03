@@ -103,6 +103,8 @@ The Vite dev server proxies `/api/*` to `http://127.0.0.1:3000` (see `frontend/v
 
 ## Running the tests
 
+### Backend (RSpec)
+
 ```bash
 bundle exec rspec
 ```
@@ -110,11 +112,24 @@ bundle exec rspec
 Covers:
 
 - `spec/models/employee_spec.rb` — model validations
-- `spec/requests/employees_spec.rb` — Employees CRUD + pagination + search
-- `spec/requests/insights_spec.rb` — `/api/v1/insights` aggregations
+- `spec/requests/employees_spec.rb` — Employees CRUD + pagination + search + currency validator
+- `spec/requests/insights_spec.rb` — `/api/v1/insights` aggregations grouped by currency
 - `spec/requests/cors_spec.rb` — CORS allow-origin
 - `spec/db/employee_indexes_spec.rb` — indexes present
 - `spec/services/employee_seeder_spec.rb` — 10k seed performance + correctness
+
+### Frontend (Vitest + React Testing Library)
+
+```bash
+cd frontend
+npm test          # one-shot
+npm run test:watch  # watch mode
+```
+
+Covers a smoke test for the `Employees` page (`src/pages/__tests__/Employees.test.jsx`) that mocks the API client and asserts:
+
+- rows from the mocked `listEmployees` render with `<amount> <currency>` formatting
+- the empty state renders cleanly when the API returns no employees
 
 ## Seeding 10,000 employees
 

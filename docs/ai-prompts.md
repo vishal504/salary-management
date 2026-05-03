@@ -192,6 +192,17 @@
   - `7ef7eca` feat(frontend): currency select on form, currency column on employees table, and salary input strictness
   - `23be65b` test: lock in salary numericality rejecting non-numeric input
 
+## Frontend smoke test + currency request specs
+
+- Prompt given: "tackle 1 and 2" — i.e. add a Vitest smoke test for the Employees page and an end-to-end request spec for the currency validator.
+- Accepted/modified:
+  - Backend: added a focused `currency validation through the API` block in `spec/requests/employees_spec.rb` covering missing currency on create (422 + 'blank'), malformed currency on create (422 + '3-letter ISO'), and malformed currency on update (422 + record unchanged on reload). The validator was already wired through the controller; these specs make the contract explicit and protect against drift in `employee_params` or `Employee#validates :currency`.
+  - Frontend: introduced Vitest + React Testing Library + jsdom as devDependencies, added `test` and `test:watch` npm scripts, extended `vite.config.js` with a `test` block (jsdom env, globals, `src/test/setup.js` for `@testing-library/jest-dom` matchers and AntD's `matchMedia` shim).
+  - Frontend: added `src/pages/__tests__/Employees.test.jsx` — mocks `../../api/employees.js`, wraps `<Employees />` in `<MemoryRouter>` so router `<Link>`s render, asserts both rows render with `<amount> <currency>` formatting and that `listEmployees` is called with `{ page: 1, perPage: 10, search: '' }`. A second test asserts the AntD empty state when the API returns zero rows (using `getAllByText(/no data/i)` because AntD renders the placeholder once visible and once for screen readers).
+- Related commits:
+  - `a69365f` test: lock in API-level currency validator behavior
+  - (this round) frontend: add Vitest setup + Employees page smoke test
+
 ## Insights grouping by currency
 
 - Prompt given: "but in insights it still does not show the currency". The previous step had added per-row currency to employees but kept the insights grouping by country only, so the aggregated salary numbers were dimensionless.
