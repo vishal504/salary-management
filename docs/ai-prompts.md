@@ -134,3 +134,20 @@
 - Related commits:
   - `eda78de` test: RED - add failing specs for 422 validation and 404 not-found JSON envelopes
   - `ccd72f3` feat: GREEN - return JSON 422/404 envelopes from API error handlers
+
+## Email and department fields TDD
+
+- Prompt given: assessment review noted that the brief explicitly invites "any other meaningful data that you believe should be captured" on Employee. Picked `email` (uniqueness + format) and `department` as the two fields HR most often expects.
+- Accepted/modified:
+  - Added RED model specs in `spec/models/employee_spec.rb` for missing email, malformed email, duplicate email (case-insensitive), and missing department.
+  - Added GREEN migration `20260503210000_add_email_and_department_to_employees.rb` (adds columns and a unique index on `LOWER(email)`), Rails-level validations on `Employee`, and updated the FactoryBot factory with sensible defaults including a unique email sequence.
+  - Permitted and surfaced `email` and `department` through `Api::V1::EmployeesController`; updated existing request specs to round-trip the new fields and to assert their values in API responses.
+  - Added RED seeder spec asserting every seeded row has a valid email and department, and that all seeded emails are unique.
+  - Added GREEN seeder logic generating `firstname.lastname.{unique_id}@example.com` (unique by autoincrement offset) and a department from a fixed list.
+  - Updated React `Employees` table and `EmployeeForm` to show the new columns and capture/edit the values with email-format validation in the form.
+- Related commits:
+  - `dd747fc` test: RED - add failing specs for email and department validations on Employee
+  - `06f260f` feat: GREEN - add email and department fields with validations and API plumbing
+  - `2e487c8` test: RED - assert seeder populates unique email and department on every row
+  - `01201af` feat: GREEN - seeder generates unique email and department on each employee
+  - `928cb8e` feat(frontend): show email and department on employees table and form
