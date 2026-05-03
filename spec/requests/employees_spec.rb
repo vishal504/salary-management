@@ -25,4 +25,27 @@ RSpec.describe 'Employees API', type: :request do
       expect(body.map { |employee| employee['full_name'] }).to contain_exactly('Vishal Gupta', 'Neha Gupta')
     end
   end
+
+  describe 'POST /api/v1/employees' do
+    it 'creates an employee with valid params' do
+      expect do
+        post '/api/v1/employees', params: {
+          employee: {
+            full_name: 'Asha Sharma',
+            job_title: 'Engineer',
+            country: 'India',
+            salary: 95_000
+          }
+        }
+      end.to change(Employee, :count).by(1)
+
+      expect(response).to have_http_status(:created)
+
+      body = JSON.parse(response.body)
+      expect(body['full_name']).to eq('Asha Sharma')
+      expect(body['job_title']).to eq('Engineer')
+      expect(body['country']).to eq('India')
+      expect(body['salary'].to_f).to eq(95_000.0)
+    end
+  end
 end
