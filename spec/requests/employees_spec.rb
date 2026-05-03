@@ -98,4 +98,22 @@ RSpec.describe 'Employees API', type: :request do
       expect(employee.salary.to_f).to eq(110_000.0)
     end
   end
+
+  describe 'DELETE /api/v1/employees/:id' do
+    it 'deletes the employee' do
+      employee = Employee.create!(
+        full_name: 'Meera Joshi',
+        job_title: 'Analyst',
+        country: 'India',
+        salary: 75_000
+      )
+
+      expect do
+        delete "/api/v1/employees/#{employee.id}"
+      end.to change(Employee, :count).by(-1)
+
+      expect(response).to have_http_status(:no_content)
+      expect(Employee.exists?(employee.id)).to be(false)
+    end
+  end
 end
