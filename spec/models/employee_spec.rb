@@ -7,7 +7,7 @@ RSpec.describe Employee, type: :model do
   end
 
   it 'is invalid without a job_title' do
-    employee = Employee.new(job_title: nil)
+    employee = Employee.new(full_name: 'Vishal Gupta', country: 'India', job_title: nil)
     expect(employee).not_to be_valid
   end
 
