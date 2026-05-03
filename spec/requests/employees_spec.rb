@@ -70,4 +70,32 @@ RSpec.describe 'Employees API', type: :request do
       expect(body['salary'].to_f).to eq(88_000.0)
     end
   end
+
+  describe 'PUT /api/v1/employees/:id' do
+    it 'updates the employee with valid params' do
+      employee = Employee.create!(
+        full_name: 'Karan Singh',
+        job_title: 'Engineer',
+        country: 'India',
+        salary: 90_000
+      )
+
+      put "/api/v1/employees/#{employee.id}", params: {
+        employee: {
+          job_title: 'Lead Engineer',
+          salary: 110_000
+        }
+      }
+
+      expect(response).to have_http_status(:ok)
+
+      body = JSON.parse(response.body)
+      expect(body['job_title']).to eq('Lead Engineer')
+      expect(body['salary'].to_f).to eq(110_000.0)
+
+      employee.reload
+      expect(employee.job_title).to eq('Lead Engineer')
+      expect(employee.salary.to_f).to eq(110_000.0)
+    end
+  end
 end
