@@ -67,3 +67,13 @@
 - Related commits:
   - `9621e55` test: RED - add failing employee destroy request spec
   - `780eea9` feat: GREEN - add employee destroy API endpoint
+
+## Insights API TDD
+
+- Prompt given: "continue" after completing employee destroy endpoint.
+- Accepted/modified:
+  - Added RED request spec in `spec/requests/insights_spec.rb` for `GET /api/v1/insights` with expected `by_country` and `by_job_title_country` shapes.
+  - Added GREEN `Api::V1::InsightsController#index` and route, aggregating from `Employee` with grouped min/max/avg/count and grouped averages.
+- Related commits:
+  - `4f224eb` test: RED - add failing insights salary aggregation request spec
+  - `6f217fa` feat: GREEN - add salary insights API endpoint
