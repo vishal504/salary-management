@@ -21,8 +21,12 @@ RSpec.describe 'Employees API', type: :request do
       expect(response).to have_http_status(:ok)
 
       body = JSON.parse(response.body)
-      expect(body.size).to eq(2)
-      expect(body.map { |employee| employee['full_name'] }).to contain_exactly('Vishal Gupta', 'Neha Gupta')
+      expect(body['employees'].size).to eq(2)
+      expect(body['employees'].map { |employee| employee['full_name'] }).to contain_exactly('Vishal Gupta', 'Neha Gupta')
+      expect(body['meta']['total_count']).to eq(2)
+      expect(body['meta']['page']).to eq(1)
+      expect(body['meta']['per_page']).to eq(25)
+      expect(body['meta']['total_pages']).to eq(1)
     end
 
     it 'returns paginated employees with meta when page and per_page are set' do
