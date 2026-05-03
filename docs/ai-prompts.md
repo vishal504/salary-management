@@ -97,3 +97,13 @@
 - Related commits:
   - `bc5f95b` test: RED - add failing bulk employee seeder spec
   - `e80dbd8` feat: GREEN - bulk seed 10k employees with insert_all
+
+## Employees index pagination TDD
+
+- Prompt given: "okiee good now continue with code".
+- Accepted/modified:
+  - Added RED request example for `GET /api/v1/employees` with `page` and `per_page` expecting `employees` plus `meta` (`total_count`, `total_pages`, etc.).
+  - Updated existing index example and implemented offset pagination in `Api::V1::EmployeesController#index` with `per_page` capped at 100.
+- Related commits:
+  - `da6d39b` test: RED - add failing employees index pagination request spec
+  - `b1ba2fd` feat: GREEN - paginate employees index with meta
