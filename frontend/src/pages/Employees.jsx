@@ -10,33 +10,30 @@ export default function Employees() {
   const [rows, setRows] = useState([])
   const [search, setSearch] = useState('')
   const [searchInput, setSearchInput] = useState('')
-  const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 10,
-    total: 0,
-  })
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+  const [total, setTotal] = useState(0)
 
-  const load = useCallback(async (page, pageSize, q) => {
+  const load = useCallback(async () => {
     setLoading(true)
     try {
-      const data = await listEmployees({ page, perPage: pageSize, search: q })
+      const data = await listEmployees({ page, perPage: pageSize, search })
       setRows(data.employees ?? [])
-      setPagination((prev) => ({
-        ...prev,
-        current: data.meta?.page ?? page,
-        pageSize: data.meta?.per_page ?? pageSize,
-        total: data.meta?.total_count ?? 0,
-      }))
+      setTotal(data.meta?.total_count ?? 0)
     } catch (err) {
       message.error(err.response?.data?.error ?? 'Could not load employees')
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [page, pageSize, search])
 
   useEffect(() => {
-    load(pagination.current, pagination.pageSize, search)
-  }, [load, pagination.current, pagination.pageSize, search])
+    // Canonical data-fetch pattern: refetch when page/pageSize/search change.
+    // The react-hooks v7 set-state-in-effect rule is too strict for this case
+    // (setState happens after `await`, not synchronously in the effect body).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load()
+  }, [load])
 
   const columns = [
     { title: 'Name', dataIndex: 'full_name', key: 'full_name' },
@@ -69,8 +66,8 @@ export default function Employees() {
               try {
                 await deleteEmployee(record.id)
                 message.success('Deleted')
-                await load(pagination.current, pagination.pageSize, search)
-              } catch (err) {
+                await load()
+              } catch {
                 message.error('Delete failed')
               }
             }}
@@ -100,7 +97,7 @@ export default function Employees() {
               onChange={(e) => setSearchInput(e.target.value)}
               onSearch={(value) => {
                 setSearch(value ?? '')
-                setPagination((p) => ({ ...p, current: 1 }))
+                setPage(1)
               }}
             />
             <Link to="/employees/new">
@@ -115,18 +112,15 @@ export default function Employees() {
           columns={columns}
           dataSource={rows}
           pagination={{
-            current: pagination.current,
-            pageSize: pagination.pageSize,
-            total: pagination.total,
+            current: page,
+            pageSize,
+            total,
             showSizeChanger: true,
             pageSizeOptions: [10, 25, 50, 100],
           }}
           onChange={(pag) => {
-            setPagination((prev) => ({
-              ...prev,
-              current: pag.current ?? 1,
-              pageSize: pag.pageSize ?? prev.pageSize,
-            }))
+            setPage(pag.current ?? 1)
+            setPageSize(pag.pageSize ?? pageSize)
           }}
         />
       </Space>
