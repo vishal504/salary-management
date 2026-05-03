@@ -77,3 +77,23 @@
 - Related commits:
   - `4f224eb` test: RED - add failing insights salary aggregation request spec
   - `6f217fa` feat: GREEN - add salary insights API endpoint
+
+## Employee indexes TDD
+
+- Prompt given: "db indexes , seed" (indexes first).
+- Accepted/modified:
+  - Added RED spec in `spec/db/employee_indexes_spec.rb` asserting indexes on `country` and on `job_title` plus `country`.
+  - Added GREEN migration `db/migrate/20260503180000_add_indexes_to_employees.rb` updating `db/schema.rb`.
+- Related commits:
+  - `6418357` test: RED - add failing employees table indexes spec
+  - `4a74016` feat: GREEN - add indexes on employees for country and job title
+
+## Employee bulk seed TDD
+
+- Prompt given: "db indexes , seed" (bulk seed after indexes).
+- Accepted/modified:
+  - Added RED spec in `spec/services/employee_seeder_spec.rb` for 10,000 rows from `db/first_names.txt` and `db/last_names.txt` via `insert_all` in under 5 seconds.
+  - Added GREEN `EmployeeSeeder`, name list files, and development-only `db/seeds.rb` wiring.
+- Related commits:
+  - `bc5f95b` test: RED - add failing bulk employee seeder spec
+  - `e80dbd8` feat: GREEN - bulk seed 10k employees with insert_all
