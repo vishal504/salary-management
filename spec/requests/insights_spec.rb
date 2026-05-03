@@ -41,6 +41,7 @@ RSpec.describe 'Insights API', type: :request do
             'min_salary' => 50_000,
             'max_salary' => 200_000,
             'avg_salary' => 125_000,
+            'median_salary' => 125_000,
             'employee_count' => 2
           },
           {
@@ -48,6 +49,7 @@ RSpec.describe 'Insights API', type: :request do
             'min_salary' => 100_000,
             'max_salary' => 100_000,
             'avg_salary' => 100_000,
+            'median_salary' => 100_000,
             'employee_count' => 1
           }
         ]
