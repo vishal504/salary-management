@@ -105,6 +105,25 @@ RSpec.describe 'Employees API', type: :request do
       expect(body['country']).to eq('India')
       expect(body['salary'].to_f).to eq(95_000.0)
     end
+
+    it 'returns 422 with errors array when params are invalid' do
+      expect do
+        post '/api/v1/employees', params: {
+          employee: {
+            full_name: '',
+            job_title: 'Engineer',
+            country: 'India',
+            salary: 0
+          }
+        }
+      end.not_to change(Employee, :count)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      body = JSON.parse(response.body)
+      expect(body['errors']).to be_an(Array)
+      expect(body['errors']).to include(match(/full name/i))
+      expect(body['errors']).to include(match(/salary/i))
+    end
   end
 
   describe 'GET /api/v1/employees/:id' do
@@ -126,6 +145,15 @@ RSpec.describe 'Employees API', type: :request do
       expect(body['job_title']).to eq('Designer')
       expect(body['country']).to eq('India')
       expect(body['salary'].to_f).to eq(88_000.0)
+    end
+
+    it 'returns 404 with an error message when the employee does not exist' do
+      get '/api/v1/employees/999999'
+
+      expect(response).to have_http_status(:not_found)
+      body = JSON.parse(response.body)
+      expect(body['error']).to be_a(String)
+      expect(body['error']).to match(/not found/i)
     end
   end
 
@@ -154,6 +182,27 @@ RSpec.describe 'Employees API', type: :request do
       employee.reload
       expect(employee.job_title).to eq('Lead Engineer')
       expect(employee.salary.to_f).to eq(110_000.0)
+    end
+
+    it 'returns 422 with errors array when update params are invalid' do
+      employee = Employee.create!(
+        full_name: 'Karan Singh',
+        job_title: 'Engineer',
+        country: 'India',
+        salary: 90_000
+      )
+
+      put "/api/v1/employees/#{employee.id}", params: {
+        employee: { salary: -100 }
+      }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      body = JSON.parse(response.body)
+      expect(body['errors']).to be_an(Array)
+      expect(body['errors']).to include(match(/salary/i))
+
+      employee.reload
+      expect(employee.salary.to_f).to eq(90_000.0)
     end
   end
 
