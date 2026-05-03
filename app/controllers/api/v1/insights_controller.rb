@@ -1,10 +1,13 @@
 module Api
   module V1
     class InsightsController < ApplicationController
+      TOP_PAYING_JOB_TITLES_LIMIT = 5
+
       def index
         render json: {
           by_country: by_country_rows,
-          by_job_title_country: by_job_title_country_rows
+          by_job_title_country: by_job_title_country_rows,
+          top_paying_job_titles: top_paying_job_titles_rows
         }
       end
 
@@ -39,6 +42,22 @@ module Api
             avg_salary: salary_as_int(avgs[[job_title, country]])
           }
         end
+      end
+
+      def top_paying_job_titles_rows
+        avgs = Employee.group(:job_title).average(:salary)
+        counts = Employee.group(:job_title).count
+
+        avgs
+          .sort_by { |title, avg| [-avg.to_d, title] }
+          .first(TOP_PAYING_JOB_TITLES_LIMIT)
+          .map do |title, avg|
+            {
+              job_title: title,
+              avg_salary: salary_as_int(avg),
+              employee_count: counts[title]
+            }
+          end
       end
 
       def medians_by_country
