@@ -5,4 +5,14 @@ RSpec.describe Employee, type: :model do
     employee = Employee.new(full_name: nil)
     expect(employee).not_to be_valid
   end
+
+  it 'is invalid without a job_title' do
+    employee = Employee.new(job_title: nil)
+    expect(employee).not_to be_valid
+  end
+
+  it 'is invalid without a country' do
+    employee = Employee.new(full_name: 'Vishal Gupta', country: nil)
+    expect(employee).not_to be_valid
+  end
 end
