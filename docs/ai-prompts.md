@@ -151,3 +151,19 @@
   - `2e487c8` test: RED - assert seeder populates unique email and department on every row
   - `01201af` feat: GREEN - seeder generates unique email and department on each employee
   - `928cb8e` feat(frontend): show email and department on employees table and form
+
+## Insights expansion TDD
+
+- Prompt given: assessment review noted that the brief invites "any other meaningful metrics you believe are helpful for the user persona". Picked two HR-meaningful additions: median salary per country (median is more robust than mean for compensation distributions) and a top-N highest-average-paying job titles list.
+- Accepted/modified:
+  - Added RED request spec asserting `median_salary` appears alongside min/max/avg in each `by_country` row.
+  - Added GREEN computation in `Api::V1::InsightsController` that plucks `[country, salary]` once and computes an in-Ruby median per country group (SQLite has no native median function and 10k rows is comfortably within memory).
+  - Added RED request spec asserting `top_paying_job_titles` returns up to 5 rows ordered by descending avg salary, with deterministic tiebreaker on `job_title`, and including `employee_count`.
+  - Added GREEN method on the controller using `group(:job_title).average(:salary)` + `.count`, sorted by `[-avg, title]` and capped at `TOP_PAYING_JOB_TITLES_LIMIT = 5`.
+  - Updated React `Insights` page to surface a new `Median salary` column on the by-country table and a new `Top paying job titles` card.
+- Related commits:
+  - `d33b388` test: RED - assert median_salary appears in insights by_country rows
+  - `bcac7c1` feat: GREEN - compute median salary per country in insights endpoint
+  - `82adf4c` test: RED - assert top_paying_job_titles returns top 5 by avg salary
+  - `5e0a4a3` feat: GREEN - expose top_paying_job_titles in insights endpoint
+  - `620e666` feat(frontend): show median salary column and top paying job titles section
