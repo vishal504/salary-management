@@ -191,3 +191,15 @@
 - Related commits:
   - `7ef7eca` feat(frontend): currency select on form, currency column on employees table, and salary input strictness
   - `23be65b` test: lock in salary numericality rejecting non-numeric input
+
+## Insights grouping by currency
+
+- Prompt given: "but in insights it still does not show the currency". The previous step had added per-row currency to employees but kept the insights grouping by country only, so the aggregated salary numbers were dimensionless.
+- Accepted/modified:
+  - Added RED specs asserting `currency` appears in every row of `by_country`, `by_job_title_country`, and `top_paying_job_titles`, plus a new test that an India bucket containing both INR and USD employees splits into two rows in `by_country`.
+  - Added GREEN by changing `Employee.group(:country)` to `group(:country, :currency)`, `(:job_title, :country)` to `(:job_title, :country, :currency)`, `(:job_title)` to `(:job_title, :currency)`, and updating the median computation to key by `(country, currency)`.
+  - Updated React `Insights` page to add a `Currency` column to all three tables and to render salary cells as `<amount> <currency>` via a shared `renderMoney` helper. `rowKey` extended on each table to include currency, since `(country)` or `(job_title, country)` alone is no longer unique.
+  - `tradeoffs.md` updated to describe the explicit grouping (no more cross-currency mixing) and to record the remaining gap (no FX normalization).
+- Related commits:
+  - `7b999a7` test: RED - assert insights group salaries by currency and surface it on every row
+  - `dff4d5d` feat: GREEN - group insights aggregations by currency on every endpoint

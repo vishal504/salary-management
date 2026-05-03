@@ -32,54 +32,33 @@ export default function Insights() {
     }
   }, [])
 
+  const renderMoney = (value, record) => {
+    if (value == null) return '—'
+    const amount = Number(value).toLocaleString()
+    return record.currency ? `${amount} ${record.currency}` : amount
+  }
+
   const countryColumns = [
     { title: 'Country', dataIndex: 'country', key: 'country' },
-    {
-      title: 'Min salary',
-      dataIndex: 'min_salary',
-      key: 'min_salary',
-      render: (v) => Number(v).toLocaleString(),
-    },
-    {
-      title: 'Max salary',
-      dataIndex: 'max_salary',
-      key: 'max_salary',
-      render: (v) => Number(v).toLocaleString(),
-    },
-    {
-      title: 'Avg salary',
-      dataIndex: 'avg_salary',
-      key: 'avg_salary',
-      render: (v) => Number(v).toLocaleString(),
-    },
-    {
-      title: 'Median salary',
-      dataIndex: 'median_salary',
-      key: 'median_salary',
-      render: (v) => Number(v).toLocaleString(),
-    },
+    { title: 'Currency', dataIndex: 'currency', key: 'currency' },
+    { title: 'Min salary', dataIndex: 'min_salary', key: 'min_salary', render: renderMoney },
+    { title: 'Max salary', dataIndex: 'max_salary', key: 'max_salary', render: renderMoney },
+    { title: 'Avg salary', dataIndex: 'avg_salary', key: 'avg_salary', render: renderMoney },
+    { title: 'Median salary', dataIndex: 'median_salary', key: 'median_salary', render: renderMoney },
     { title: 'Employees', dataIndex: 'employee_count', key: 'employee_count' },
   ]
 
   const jobColumns = [
     { title: 'Job title', dataIndex: 'job_title', key: 'job_title' },
     { title: 'Country', dataIndex: 'country', key: 'country' },
-    {
-      title: 'Avg salary',
-      dataIndex: 'avg_salary',
-      key: 'avg_salary',
-      render: (v) => Number(v).toLocaleString(),
-    },
+    { title: 'Currency', dataIndex: 'currency', key: 'currency' },
+    { title: 'Avg salary', dataIndex: 'avg_salary', key: 'avg_salary', render: renderMoney },
   ]
 
   const topPayingColumns = [
     { title: 'Job title', dataIndex: 'job_title', key: 'job_title' },
-    {
-      title: 'Avg salary',
-      dataIndex: 'avg_salary',
-      key: 'avg_salary',
-      render: (v) => Number(v).toLocaleString(),
-    },
+    { title: 'Currency', dataIndex: 'currency', key: 'currency' },
+    { title: 'Avg salary', dataIndex: 'avg_salary', key: 'avg_salary', render: renderMoney },
     { title: 'Employees', dataIndex: 'employee_count', key: 'employee_count' },
   ]
 
@@ -111,7 +90,7 @@ export default function Insights() {
 
       <Card title="By country" loading={loading}>
         <Table
-          rowKey={(r) => `${r.country}`}
+          rowKey={(r) => `${r.country}-${r.currency}`}
           pagination={false}
           columns={countryColumns}
           dataSource={byCountry}
@@ -120,7 +99,7 @@ export default function Insights() {
 
       <Card title="By job title and country" loading={loading}>
         <Table
-          rowKey={(r) => `${r.job_title}-${r.country}`}
+          rowKey={(r) => `${r.job_title}-${r.country}-${r.currency}`}
           pagination={false}
           columns={jobColumns}
           dataSource={byJobTitleCountry}
@@ -129,7 +108,7 @@ export default function Insights() {
 
       <Card title="Top paying job titles" loading={loading}>
         <Table
-          rowKey="job_title"
+          rowKey={(r) => `${r.job_title}-${r.currency}`}
           pagination={false}
           columns={topPayingColumns}
           dataSource={topPaying}

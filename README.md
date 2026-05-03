@@ -149,7 +149,7 @@ Base path: `/api/v1`
 | POST   | `/employees`              | Create. Body: `{ employee: { full_name, email, job_title, department, country, salary, currency } }`. `currency` is a 3-letter ISO code (e.g. `INR`, `USD`). Returns 422 with `{ errors: [...] }` on validation failure. |
 | PUT    | `/employees/:id`          | Update. Same body shape, all fields optional. Same 422 envelope on validation failure. |
 | DELETE | `/employees/:id`          | Delete. Returns 204. |
-| GET    | `/insights`               | `{ by_country: [...], by_job_title_country: [...], top_paying_job_titles: [...] }` aggregations. Each `by_country` row includes `min_salary`, `max_salary`, `avg_salary`, `median_salary`, and `employee_count`. `top_paying_job_titles` returns up to 5 highest-average-paying titles globally. |
+| GET    | `/insights`               | `{ by_country: [...], by_job_title_country: [...], top_paying_job_titles: [...] }` aggregations, all grouped by **currency** so salary numbers are never averaged across denominations. Each row carries its own `currency` (ISO code). `by_country` rows include `min_salary`, `max_salary`, `avg_salary`, `median_salary`, and `employee_count`. `top_paying_job_titles` returns up to 5 highest-average-paying `(job_title, currency)` combinations. |
 
 Pagination response:
 
