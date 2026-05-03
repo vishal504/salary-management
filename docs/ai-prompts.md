@@ -27,3 +27,13 @@
 - Related commits:
   - `a914fff` test: RED - add failing employees index request spec
   - `aa97366` feat: GREEN - add employees index API endpoint
+
+## Employees create API TDD
+
+- Prompt given: "move to POST /api/v1/employees".
+- Accepted/modified:
+  - Added RED request spec in `spec/requests/employees_spec.rb` for successful employee creation.
+  - Added GREEN route and controller `create` action with strong params for POST `/api/v1/employees`.
+- Related commits:
+  - `7ea7e91` test: RED - add failing employee create request spec
+  - `8595246` feat: GREEN - add employee create API endpoint
