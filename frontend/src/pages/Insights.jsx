@@ -8,6 +8,7 @@ export default function Insights() {
   const [loading, setLoading] = useState(false)
   const [byCountry, setByCountry] = useState([])
   const [byJobTitleCountry, setByJobTitleCountry] = useState([])
+  const [topPaying, setTopPaying] = useState([])
 
   useEffect(() => {
     let cancelled = false
@@ -18,6 +19,7 @@ export default function Insights() {
         if (!cancelled) {
           setByCountry(data.by_country ?? [])
           setByJobTitleCountry(data.by_job_title_country ?? [])
+          setTopPaying(data.top_paying_job_titles ?? [])
         }
       } catch {
         if (!cancelled) message.error('Could not load insights')
@@ -50,6 +52,12 @@ export default function Insights() {
       key: 'avg_salary',
       render: (v) => Number(v).toLocaleString(),
     },
+    {
+      title: 'Median salary',
+      dataIndex: 'median_salary',
+      key: 'median_salary',
+      render: (v) => Number(v).toLocaleString(),
+    },
     { title: 'Employees', dataIndex: 'employee_count', key: 'employee_count' },
   ]
 
@@ -62,6 +70,17 @@ export default function Insights() {
       key: 'avg_salary',
       render: (v) => Number(v).toLocaleString(),
     },
+  ]
+
+  const topPayingColumns = [
+    { title: 'Job title', dataIndex: 'job_title', key: 'job_title' },
+    {
+      title: 'Avg salary',
+      dataIndex: 'avg_salary',
+      key: 'avg_salary',
+      render: (v) => Number(v).toLocaleString(),
+    },
+    { title: 'Employees', dataIndex: 'employee_count', key: 'employee_count' },
   ]
 
   const totalEmployees = byCountry.reduce((sum, row) => sum + (row.employee_count ?? 0), 0)
@@ -105,6 +124,15 @@ export default function Insights() {
           pagination={false}
           columns={jobColumns}
           dataSource={byJobTitleCountry}
+        />
+      </Card>
+
+      <Card title="Top paying job titles" loading={loading}>
+        <Table
+          rowKey="job_title"
+          pagination={false}
+          columns={topPayingColumns}
+          dataSource={topPaying}
         />
       </Card>
     </Space>
